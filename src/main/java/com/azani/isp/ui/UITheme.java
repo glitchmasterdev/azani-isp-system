@@ -1,41 +1,36 @@
 package com.azani.isp.ui;
 
-import javax.swing.*;
-import javax.swing.border.Border;
-import javax.swing.table.DefaultTableCellRenderer;
-import javax.swing.table.JTableHeader;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.geom.RoundRectangle2D;
+import javax.swing.*;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.JTableHeader;
 
-/**
- * Modern Design System & Theme Provider for Azani ISP Information System.
- * Clean, modern SaaS / Web Dashboard look & feel with rounded cards, vibrant accent palette,
- * polished typography, custom buttons, and styled tables.
- */
+
 public class UITheme {
 
     // --- Modern Web / Dashboard Color Palette ---
-    public static final Color SIDEBAR_BG       = new Color(15, 23, 42);      // Slate 900 (Deep modern navbar/sidebar)
-    public static final Color SIDEBAR_HOVER    = new Color(30, 41, 59);      // Slate 800
-    public static final Color SIDEBAR_ACTIVE   = new Color(37, 99, 235);     // Indigo / Royal Blue 600
-    public static final Color SIDEBAR_TEXT     = new Color(148, 163, 184);   // Slate 400
+    public static final Color SIDEBAR_BG       = new Color(6, 44, 30);       // Deep Forest Green (Sleek dark navbar/sidebar)
+    public static final Color SIDEBAR_HOVER    = new Color(15, 65, 46);      // Dark Emerald
+    public static final Color SIDEBAR_ACTIVE   = new Color(16, 149, 94);     // Vibrant Deep Emerald Green
+    public static final Color SIDEBAR_TEXT     = new Color(167, 211, 193);   // Soft Mint Green
     public static final Color SIDEBAR_TEXT_ACT = Color.WHITE;
 
-    public static final Color APP_BG           = new Color(241, 245, 249);   // Slate 100 (clean off-white background)
+    public static final Color APP_BG           = new Color(243, 247, 244);   // Soft tinted crisp canvas
     public static final Color CARD_BG          = Color.WHITE;                // Crisp card container background
-    public static final Color BORDER_COLOR     = new Color(226, 232, 240);   // Slate 200 border
-    public static final Color BORDER_FOCUS     = new Color(59, 130, 246);    // Blue 500
+    public static final Color BORDER_COLOR     = new Color(220, 232, 226);   // Subtle greenish-slate border
+    public static final Color BORDER_FOCUS     = new Color(16, 149, 94);     // Emerald green
 
-    public static final Color TEXT_PRIMARY     = new Color(15, 23, 42);      // Slate 900
-    public static final Color TEXT_SECONDARY   = new Color(100, 116, 139);   // Slate 500
-    public static final Color TEXT_MUTED       = new Color(148, 163, 184);   // Slate 400
+    public static final Color TEXT_PRIMARY     = new Color(10, 36, 26);      // Deep pine text
+    public static final Color TEXT_SECONDARY   = new Color(74, 99, 88);      // Muted slate green
+    public static final Color TEXT_MUTED       = new Color(134, 160, 149);   // Subtle green-gray
 
     // Semantic Accents
-    public static final Color PRIMARY_BLUE     = new Color(37, 99, 235);     // Blue 600
-    public static final Color PRIMARY_HOVER    = new Color(29, 78, 216);     // Blue 700
-    public static final Color SUCCESS_EMERALD  = new Color(16, 185, 129);    // Emerald 500
+    public static final Color PRIMARY_BLUE     = new Color(16, 149, 94);     // Deep Emerald Green (Brand Primary)
+    public static final Color PRIMARY_HOVER    = new Color(12, 122, 76);     // Darker Forest Green
+    public static final Color SUCCESS_EMERALD  = new Color(16, 185, 129);    // Bright Emerald 500
     public static final Color SUCCESS_HOVER    = new Color(5, 150, 105);     // Emerald 600
     public static final Color DANGER_ROSE      = new Color(239, 68, 68);     // Rose 500
     public static final Color DANGER_HOVER     = new Color(220, 38, 38);     // Rose 600
@@ -44,11 +39,11 @@ public class UITheme {
     public static final Color PURPLE_HOVER     = new Color(126, 34, 206);    // Purple 700
 
     // Table Styling
-    public static final Color TABLE_HEADER_BG  = new Color(248, 250, 252);   // Slate 50
-    public static final Color TABLE_GRID       = new Color(241, 245, 249);
-    public static final Color TABLE_ROW_ALT    = new Color(249, 250, 251);
-    public static final Color TABLE_SEL_BG     = new Color(224, 231, 255);   // Indigo 100
-    public static final Color TABLE_SEL_FG     = new Color(30, 27, 75);
+    public static final Color TABLE_HEADER_BG  = new Color(246, 250, 248);   // Very light mint-slate
+    public static final Color TABLE_GRID       = new Color(236, 242, 239);
+    public static final Color TABLE_ROW_ALT    = new Color(250, 253, 251);
+    public static final Color TABLE_SEL_BG     = new Color(209, 240, 226);   // Soft Mint Selection
+    public static final Color TABLE_SEL_FG     = new Color(6, 44, 30);
 
     // --- Fonts ---
     public static final Font FONT_TITLE        = new Font("Segoe UI", Font.BOLD, 17);
@@ -60,7 +55,7 @@ public class UITheme {
     public static final Font FONT_MONO         = new Font("Consolas", Font.PLAIN, 12);
 
     /**
-     * Creates a rounded card container with crisp border and padding.
+     * Creates a rounded card container with  border and padding.
      */
     public static JPanel createCard(String title, String subtitle) {
         JPanel card = new JPanel(new BorderLayout(0, 12)) {
@@ -249,8 +244,6 @@ public class UITheme {
     }
 
     /**
-     * Styles JTable to look like modern SaaS Web DataTables:
-     * High row height, muted header with clear typography, alternating rows, clean selection.
      */
     public static void styleTable(JTable table) {
         table.setFont(FONT_REGULAR);
