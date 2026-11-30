@@ -3,9 +3,6 @@ package com.azani.isp.ui;
 import com.azani.isp.dao.DatabaseConnection;
 import com.azani.isp.model.*;
 import com.azani.isp.service.*;
-
-import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -13,16 +10,10 @@ import java.awt.geom.RoundRectangle2D;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 
-/**
- * Modern Website-styled Desktop UI for Azani ISP Information System.
- * Designed with a modern SaaS / Web Dashboard aesthetic:
- * - Sleek dark slate sidebar with active navigation pills & badge indicators
- * - Clean off-white canvas with card-based elevation and rounded corners
- * - Top-level KPI / quick stats bar
- * - Color-coded semantic buttons and state-aware interactive hover states
- * - Modern data tables with generous padding and row highlights
- */
+
 public class MainWindow extends JFrame {
     private final InstitutionService institutionService;
     private final InfrastructureService infrastructureService;

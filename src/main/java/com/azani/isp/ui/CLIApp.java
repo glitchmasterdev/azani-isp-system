@@ -5,7 +5,9 @@ import com.azani.isp.model.*;
 import com.azani.isp.service.*;
 
 import java.time.LocalDate;
+import java.util.InputMismatchException;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 /**
@@ -31,6 +33,11 @@ public class CLIApp {
     }
 
     public void start() {
+        if (System.console() == null) {
+            System.out.println("CLI mode requires an interactive terminal. Exiting because no console is available.");
+            return;
+        }
+
         System.out.println("====================================================================");
         System.out.println("         AZANI INTERNET SERVICE PROVIDER INFORMATION SYSTEM         ");
         System.out.println("   Connected Database: " + DatabaseConnection.getActiveDbType().toUpperCase());
@@ -38,11 +45,23 @@ public class CLIApp {
 
         boolean running = true;
         while (running) {
-            printMenu();
-            System.out.print("Select an option (0-10): ");
-            String input = scanner.nextLine().trim();
-
             try {
+                if (!scanner.hasNextLine()) {
+                    System.out.println("No input available; exiting CLI.");
+                    break;
+                }
+
+                printMenu();
+                System.out.print("Select an option (0-10): ");
+                String input = readLine();
+                if (input == null) {
+                    break;
+                }
+
+                input = input.trim();
+                if (input.isEmpty()) {
+                    continue;
+                }
                 switch (input) {
                     case "1":
                         handleRegisterInstitution();
@@ -85,6 +104,14 @@ public class CLIApp {
             } catch (Exception e) {
                 System.err.println("Error: " + e.getMessage());
             }
+        }
+    }
+
+    private String readLine() {
+        try {
+            return scanner.nextLine();
+        } catch (NoSuchElementException | IllegalStateException e) {
+            return null;
         }
     }
 

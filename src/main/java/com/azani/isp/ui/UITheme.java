@@ -11,39 +11,50 @@ import javax.swing.table.JTableHeader;
 
 public class UITheme {
 
-    // --- Modern Web / Dashboard Color Palette ---
-    public static final Color SIDEBAR_BG       = new Color(6, 44, 30);       // Deep Forest Green (Sleek dark navbar/sidebar)
-    public static final Color SIDEBAR_HOVER    = new Color(15, 65, 46);      // Dark Emerald
-    public static final Color SIDEBAR_ACTIVE   = new Color(16, 149, 94);     // Vibrant Deep Emerald Green
-    public static final Color SIDEBAR_TEXT     = new Color(167, 211, 193);   // Soft Mint Green
+    // --- Design Spec Color Palette (per screenshot) ---
+    // Nav bar / side panel → Dark navy #0F2A4A
+    public static final Color SIDEBAR_BG       = new Color(15, 42, 74);      // Dark Navy #0F2A4A
+    // Active / hovered nav item → Bright blue #1D4ED8
+    public static final Color SIDEBAR_HOVER    = new Color(29, 78, 216);     // Bright Blue #1D4ED8
+    public static final Color SIDEBAR_ACTIVE   = new Color(29, 78, 216);     // Bright Blue #1D4ED8
+    // Nav text → White #FFFFFF
+    public static final Color SIDEBAR_TEXT     = new Color(255, 255, 255);   // White #FFFFFF
     public static final Color SIDEBAR_TEXT_ACT = Color.WHITE;
 
-    public static final Color APP_BG           = new Color(243, 247, 244);   // Soft tinted crisp canvas
-    public static final Color CARD_BG          = Color.WHITE;                // Crisp card container background
-    public static final Color BORDER_COLOR     = new Color(220, 232, 226);   // Subtle greenish-slate border
-    public static final Color BORDER_FOCUS     = new Color(16, 149, 94);     // Emerald green
+    // Page background → Light grey #F5F7FA
+    public static final Color APP_BG           = new Color(245, 247, 250);   // Light Grey #F5F7FA
+    public static final Color CARD_BG          = Color.WHITE;
+    public static final Color BORDER_COLOR     = new Color(226, 232, 240);   // Neutral slate border
+    // Focus border → brand blue
+    public static final Color BORDER_FOCUS     = new Color(29, 78, 216);     // Bright Blue #1D4ED8
 
-    public static final Color TEXT_PRIMARY     = new Color(10, 36, 26);      // Deep pine text
-    public static final Color TEXT_SECONDARY   = new Color(74, 99, 88);      // Muted slate green
-    public static final Color TEXT_MUTED       = new Color(134, 160, 149);   // Subtle green-gray
+    // Body text → Near-black #1F2937
+    public static final Color TEXT_PRIMARY     = new Color(31, 41, 55);      // Near-black #1F2937
+    public static final Color TEXT_SECONDARY   = new Color(75, 85, 99);      // Cool grey
+    public static final Color TEXT_MUTED       = new Color(156, 163, 175);   // Light grey
 
-    // Semantic Accents
-    public static final Color PRIMARY_BLUE     = new Color(16, 149, 94);     // Deep Emerald Green (Brand Primary)
-    public static final Color PRIMARY_HOVER    = new Color(12, 122, 76);     // Darker Forest Green
-    public static final Color SUCCESS_EMERALD  = new Color(16, 185, 129);    // Bright Emerald 500
-    public static final Color SUCCESS_HOVER    = new Color(5, 150, 105);     // Emerald 600
-    public static final Color DANGER_ROSE      = new Color(239, 68, 68);     // Rose 500
-    public static final Color DANGER_HOVER     = new Color(220, 38, 38);     // Rose 600
-    public static final Color WARNING_AMBER    = new Color(245, 158, 11);    // Amber 500
-    public static final Color PURPLE_ACCENT    = new Color(147, 51, 234);    // Purple 600
-    public static final Color PURPLE_HOVER     = new Color(126, 34, 206);    // Purple 700
+    // Semantic Accents (per design spec)
+    // Primary buttons (Save, Register, Subscribe) → Bright blue #1D4ED8
+    public static final Color PRIMARY_BLUE     = new Color(29, 78, 216);     // Bright Blue #1D4ED8
+    public static final Color PRIMARY_HOVER    = new Color(30, 64, 175);     // Blue-800 (darker)
+    // Success / paid / active → Green #15803D
+    public static final Color SUCCESS_EMERALD  = new Color(21, 128, 61);     // Green #15803D
+    public static final Color SUCCESS_HOVER    = new Color(20, 83, 45);      // Darker green
+    // Delete / Disconnect → Red #B91C1C
+    public static final Color DANGER_ROSE      = new Color(185, 28, 28);     // Red #B91C1C
+    public static final Color DANGER_HOVER     = new Color(153, 27, 27);     // Darker red
+    // CTA (Get Connected) → Orange #F97316
+    public static final Color WARNING_AMBER    = new Color(249, 115, 22);    // Orange #F97316
+    public static final Color WARNING_HOVER    = new Color(234, 88, 12);     // Darker orange
+    public static final Color PURPLE_ACCENT    = new Color(147, 51, 234);    // Purple 600 (unchanged)
+    public static final Color PURPLE_HOVER     = new Color(126, 34, 206);    // Purple 700 (unchanged)
 
     // Table Styling
-    public static final Color TABLE_HEADER_BG  = new Color(246, 250, 248);   // Very light mint-slate
-    public static final Color TABLE_GRID       = new Color(236, 242, 239);
-    public static final Color TABLE_ROW_ALT    = new Color(250, 253, 251);
-    public static final Color TABLE_SEL_BG     = new Color(209, 240, 226);   // Soft Mint Selection
-    public static final Color TABLE_SEL_FG     = new Color(6, 44, 30);
+    public static final Color TABLE_HEADER_BG  = new Color(248, 250, 252);   // Very light slate
+    public static final Color TABLE_GRID       = new Color(226, 232, 240);
+    public static final Color TABLE_ROW_ALT    = new Color(250, 252, 255);
+    public static final Color TABLE_SEL_BG     = new Color(219, 234, 254);   // Light blue selection
+    public static final Color TABLE_SEL_FG     = new Color(15, 42, 74);      // Dark navy on selection
 
     // --- Fonts ---
     public static final Font FONT_TITLE        = new Font("Segoe UI", Font.BOLD, 17);
@@ -192,7 +203,7 @@ public class UITheme {
             protected void paintComponent(Graphics g) {
                 Graphics2D g2 = (Graphics2D) g.create();
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                g2.setColor(hovered ? new Color(241, 245, 249) : Color.WHITE);
+                g2.setColor(hovered ? new Color(239, 246, 255) : Color.WHITE); // light blue tint on hover
                 g2.fill(new RoundRectangle2D.Float(0, 0, getWidth() - 1, getHeight() - 1, 10, 10));
                 g2.setColor(hovered ? PRIMARY_BLUE : BORDER_COLOR);
                 g2.draw(new RoundRectangle2D.Float(0, 0, getWidth() - 1, getHeight() - 1, 10, 10));
